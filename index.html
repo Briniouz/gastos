@@ -140,7 +140,7 @@ svg .strong{fill:var(--ink);font-weight:600;font-size:12px}
 
 /* list */
 .list{display:grid}
-.it{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto 6.5em 24px;gap:8px;align-items:center;padding:3px 6px 3px 8px;border-radius:8px}
+.it{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto auto 6.5em 24px;gap:8px;align-items:center;padding:3px 6px 3px 8px;border-radius:8px}
 .it:hover,.it:focus-within{background:var(--card2)}
 .it.out{opacity:.4}
 .dot{width:8px;height:8px;border-radius:50%}
@@ -157,7 +157,14 @@ input[type=number]{-moz-appearance:textfield}input[type=number]::-webkit-inner-s
 .vl{display:flex;align-items:center;font-size:11px;color:var(--mute)}.vl input{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .del{width:22px;height:22px;border-radius:6px;border:0;background:none;cursor:pointer;color:var(--faint);font-size:15px;line-height:1;opacity:0}
 .it:hover .del,.it:focus-within .del{opacity:1}.del:hover{color:var(--bad)}
-.add{display:grid;grid-template-columns:minmax(0,1.8fr) 5.5em minmax(0,1fr) 6.5em auto;gap:6px}
+.add{display:grid;grid-template-columns:minmax(0,1.8fr) 5.5em minmax(0,1fr) 6.5em 6.5em auto;gap:6px}
+.tp{border:1px dashed var(--line2);background:none;border-radius:999px;padding:1px 8px;font-size:11px;min-height:20px;cursor:pointer;color:var(--mute);white-space:nowrap}
+.tp.g{border-style:solid;border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent)}
+.it .prw{display:flex;gap:6px}
+.bud{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end}
+.bud .big2{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.bud .rest{text-align:right;font-size:12px;color:var(--mute)}.bud .rest b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.blist{display:grid;margin-top:8px}.blist div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;font-size:12px;padding:5px 0;border-bottom:1px solid var(--line)}.blist span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.blist b,.blist em{font-variant-numeric:tabular-nums;white-space:nowrap;font-style:normal}.blist em{color:var(--mute)}
 .nc{display:flex;gap:6px;align-items:center;margin-top:6px}.nc[hidden]{display:none}
 .cl{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .cl span{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:1px 3px 1px 8px;border-radius:999px;background:var(--card2);color:var(--mute);min-height:20px}
@@ -235,8 +242,8 @@ tr.cur td{font-weight:600}
  .col{overflow:visible}.view>.card{overflow:visible}.body{overflow:visible}.v-geral>.card{min-height:0}.fig{min-height:220px}
  .add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add input:first-child{grid-column:1/-1}
  input[type=number],input[type=text],input[type=date],select,.it input,.sr .v input{font-size:16px}
- .it{grid-template-columns:8px minmax(0,1fr) 6em 24px;grid-template-areas:"d n v x" ". c p .";row-gap:2px;padding:6px 4px}
- .it .dot{grid-area:d}.it .nm{grid-area:n}.it .chip{grid-area:c;justify-self:start}.it .pr{grid-area:p;justify-self:start}.it .vl{grid-area:v}.it .del{grid-area:x;opacity:1}
+ .it{grid-template-columns:8px minmax(0,1fr) 6em 24px;grid-template-areas:"d n v x" ". c c ." ". p p .";row-gap:2px;padding:6px 4px}
+ .it .dot{grid-area:d}.it .nm{grid-area:n}.it .chip{grid-area:c;justify-self:start}.it .tp{grid-area:p;justify-self:end}.it .pr{grid-area:p;justify-self:start}.it .vl{grid-area:v}.it .del{grid-area:x;opacity:1}
  .eadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 @media(max-width:1180px){.k b,.kin-r input{font-size:20px}.k{padding:8px 12px}}
@@ -327,6 +334,7 @@ tr.cur td{font-weight:600}
        <input type="number" id="av" placeholder="R$" min="0" step="1" aria-label="Valor" inputmode="decimal" required>
        <select id="ac" aria-label="Categoria"></select>
        <select id="ap" aria-label="Prioridade"><option value="e">Essencial</option><option value="q" selected>Quero</option><option value="t">Talvez</option></select>
+       <select id="at" aria-label="Tipo de gasto"><option value="f">Fixo</option><option value="g">Gradual</option></select>
        <button class="btn pri" type="button" id="addb">Adicionar</button>
       </form>
       <div class="nc" id="nc" hidden><input id="ncn" type="text" placeholder="Nome da nova categoria" maxlength="24" aria-label="Nome da nova categoria"><button class="btn pri" type="button" id="ncok">Criar</button><button class="btn" type="button" id="ncx">Cancelar</button></div>
@@ -415,6 +423,14 @@ tr.cur td{font-weight:600}
     </div>
     <div class="col">
      <div class="card">
+      <div class="ch"><h2>Quanto gastar por dia</h2><span class="note" id="budn"></span></div>
+      <div class="bud"><div><div class="big2" id="budv">R$ 0</div><span class="note" id="buds"></span></div><div class="rest" id="budr"></div></div>
+      <span class="sbar" style="margin-top:8px"><i id="budbar" style="width:0"></i></span>
+      <p class="note" id="budx" style="margin-top:8px"></p>
+      <p class="subh">Gastos graduais</p><div class="blist" id="budg"></div>
+      <p class="subh">Gastos fixos que faltam</p><div class="blist" id="budf"></div>
+     </div>
+     <div class="card">
       <div class="ch"><h2>Ganho × gasto até hoje</h2><div class="leg"><span><i style="background:var(--ok)"></i>Ganhei</span><span><i style="background:var(--bad)"></i>Gastei</span><span><i style="background:var(--accent)"></i>Saldo</span></div></div>
       <div class="dk" id="dk"></div>
       <div class="fig" id="dfig" style="min-height:240px"><svg id="dch" role="img" aria-label="Ganhos e gastos acumulados por dia"></svg><div class="tipd" id="dtip"></div></div>
@@ -492,7 +508,7 @@ const DEF=()=>({items:[
  {id:3,nome:'Fim de semana na praia',valor:800,cat:0,prio:'q'},
  {id:4,nome:'Protetor solar e chinelo',valor:120,cat:0,prio:'e'},
  {id:5,nome:'Camisa de time',valor:350,cat:1,prio:'t'},
- {id:6,nome:'Lanches e açaí',valor:400,cat:4,prio:'e'},
+ {id:6,nome:'Lanches e açaí',valor:400,cat:4,prio:'e',tipo:'g'},
  {id:7,nome:'Fone sem fio',valor:250,cat:3,prio:'t'},
  {id:8,nome:'Show ou festa',valor:200,cat:2,prio:'t'}],
  job:{preset:'rest',diaria:60,entregas:12,extra:5,custo:25,ini:'2026-12-01',fim:'2027-02-28',dias:[true,false,false,true,true,true,true],feriados:true},
@@ -513,6 +529,7 @@ const perDay=j=>(+j.diaria||0)+(+j.entregas||0)*(+j.extra||0)-(+j.custo||0);
 const eff=x=>Math.max(+x.valor||0,+x.gasto||0);
 const inScope=x=>(S.scope||'eqt').includes(x.prio);
 const sumItems=()=>S.items.filter(inScope).reduce((a,b)=>a+eff(b),0);
+const isGrad=x=>x.tipo?x.tipo==='g':/^comida/i.test((S.cats[x.cat]||{}).n||'');
 const hasConta=()=>S.conta!=null&&S.conta!==''&&!isNaN(+S.conta);
 const extraSpent=()=>(S.spend||[]).filter(x=>!x.item&&(!hasConta()||x.d>(S.contaDate||''))).reduce((a,b)=>a+(+b.v||0),0);
 const metaOf=()=>extraSpent()+(hasConta()?S.items.filter(inScope).reduce((a,b)=>a+Math.max(0,(+b.valor||0)-(+b.gasto||0)),0):sumItems())*(S.colchao?1.1:1);
@@ -545,7 +562,7 @@ let cur=null,geo=null,shown=0;
 const catOpts=sel=>S.cats.map((c,i)=>`<option value="${i}"${+sel===i?' selected':''}>${esc(c.n)}</option>`).join('')+'<option value="new">+ Nova categoria…</option>';
 const PN={e:'q',q:'t',t:'e'};
 function renderItems(){
- $('#items').innerHTML=S.items.map(it=>{const c=S.cats[it.cat]||S.cats[0];return`<div class="it${inScope(it)?'':' out'}" data-id="${it.id}"><span class="dot" style="background:${c.c}"></span><input class="nm" type="text" data-k="nome" value="${esc(it.nome)}" aria-label="Nome"><select class="chip" data-k="cat" aria-label="Categoria">${catOpts(it.cat)}</select><button type="button" class="pr p-${it.prio}" data-pr title="Clique pra trocar a prioridade">${PRIO[it.prio]}</button><span class="vl">R$<input type="number" data-k="valor" value="${it.valor}" min="0" step="1" inputmode="decimal" aria-label="Valor"></span><button type="button" class="del" data-del="${it.id}" aria-label="Remover ${esc(it.nome)}">×</button></div>`}).join('')||'<p class="note">Nenhum item ainda. Adicione o primeiro abaixo.</p>';
+ $('#items').innerHTML=S.items.map(it=>{const c=S.cats[it.cat]||S.cats[0];return`<div class="it${inScope(it)?'':' out'}" data-id="${it.id}"><span class="dot" style="background:${c.c}"></span><input class="nm" type="text" data-k="nome" value="${esc(it.nome)}" aria-label="Nome"><select class="chip" data-k="cat" aria-label="Categoria">${catOpts(it.cat)}</select><button type="button" class="pr p-${it.prio}" data-pr title="Clique pra trocar a prioridade">${PRIO[it.prio]}</button><button type="button" class="tp${isGrad(it)?' g':''}" data-tp title="Fixo: compra de uma vez (ex.: monitor). Gradual: vai gastando aos poucos (ex.: lanche de rolê). Clique pra trocar.">${isGrad(it)?'Gradual':'Fixo'}</button><span class="vl">R$<input type="number" data-k="valor" value="${it.valor}" min="0" step="1" inputmode="decimal" aria-label="Valor"></span><button type="button" class="del" data-del="${it.id}" aria-label="Remover ${esc(it.nome)}">×</button></div>`}).join('')||'<p class="note">Nenhum item ainda. Adicione o primeiro abaixo.</p>';
  const av=$('#ac').value;$('#ac').innerHTML=catOpts(av==='new'||av===''?0:+av);
  const used=new Set(S.items.map(x=>+x.cat));
  $('#cl').innerHTML=S.cats.map((c,i)=>`<span><i style="background:${c.c}"></i>${esc(c.n)}${used.has(i)?'<b style="width:6px"></b>':`<button type="button" data-rc="${i}" aria-label="Apagar categoria ${esc(c.n)}">×</button>`}</span>`).join('');
@@ -580,6 +597,7 @@ function renderCalc(){
  else{ok=false;st='Com esses valores a meta não fecha nem em um ano. Revise ganho, custo ou gastos.'}
  const se=$('#status');se.textContent=st;se.className='status '+(ok?'ok':'bad');
  $('#kpis').innerHTML=[
+  [brl(budget(r).hoje),'pode gastar hoje'],
   [brl(earnSum().g),'já ganhei'],
   [brl(last.w),'ganho no período'],
   [meta>0&&r.cross>=0?`${r.need} de ${r.wdIn}`:`— de ${r.wdIn}`,'dias necessários'],
@@ -603,7 +621,7 @@ function renderCalc(){
  if(r.per>0){const tot=sumItems(),dt=tot/r.per,dm=r.meta/r.per;
   $('#wd').innerHTML=[...S.items].sort((a,b)=>b.valor-a.valor).map(x=>`<div><span>${esc(x.nome)}</span><b>${f(x.valor/r.per)} dias</b></div>`).join('')+`<div class="wdt"><span>Total pra bancar tudo${S.colchao?`<small>com o colchão de 10%: ${f(dm)} dias</small>`:''}</span><b>${Math.ceil(S.colchao?dm:dt)} dias</b></div><p class="note">Só com o trabalho, sem contar a poupança. Você tem ${r.wdIn} dias de trabalho no período${Math.ceil(S.colchao?dm:dt)<=r.wdIn?', então dá.':`, faltariam ${Math.ceil(S.colchao?dm:dt)-r.wdIn}.`}</p>`}
  else $('#wd').innerHTML='<p class="note">Ajuste o ganho por dia pra ver.</p>'}
- renderEarn(r);renderDay();
+ renderEarn(r);renderDay();renderBudget(r);
  draw();save();
 }
 function renderMonths(r){
@@ -767,13 +785,14 @@ $('#colchao').addEventListener('change',e=>{S.colchao=e.target.checked;renderCal
 const tb=$('#items');
 tb.addEventListener('input',e=>{const k=e.target.dataset.k,row=e.target.closest('.it');if(!k||!row||e.target.tagName==='SELECT')return;const it=S.items.find(x=>x.id==row.dataset.id);if(!it)return;it[k]=k==='valor'?Math.max(0,+e.target.value||0):e.target.value;renderCalc()});
 tb.addEventListener('change',e=>{if(e.target.dataset.k!=='cat')return;const row=e.target.closest('.it'),it=S.items.find(x=>x.id==row.dataset.id);if(!it)return;if(e.target.value==='new')return openNew(it.id);it.cat=+e.target.value;renderItems();renderCalc()});
-tb.addEventListener('click',e=>{const p=e.target.closest('[data-pr]');if(p){const it=S.items.find(x=>x.id==p.closest('.it').dataset.id);it.prio=PN[it.prio];p.className='pr p-'+it.prio;p.textContent=PRIO[it.prio];p.closest('.it').classList.toggle('out',!inScope(it));renderCalc();return}
+tb.addEventListener('click',e=>{const tp=e.target.closest('[data-tp]');if(tp){const it=S.items.find(x=>x.id==tp.closest('.it').dataset.id);it.tipo=isGrad(it)?'f':'g';tp.className='tp'+(isGrad(it)?' g':'');tp.textContent=isGrad(it)?'Gradual':'Fixo';renderCalc();return}
+ const p=e.target.closest('[data-pr]');if(p){const it=S.items.find(x=>x.id==p.closest('.it').dataset.id);it.prio=PN[it.prio];p.className='pr p-'+it.prio;p.textContent=PRIO[it.prio];p.closest('.it').classList.toggle('out',!inScope(it));renderCalc();return}
  const b=e.target.closest('[data-del]');if(!b)return;snapUndo();const it=S.items.find(x=>x.id==b.dataset.del);S.items=S.items.filter(x=>x.id!=b.dataset.del);renderItems();renderCalc();toast(`"${it?it.nome:'Item'}" removido`,true)});
 $('#ac').addEventListener('change',e=>{if(e.target.value==='new')openNew('add')});
 $('#ncok').onclick=createCat;$('#ncx').onclick=closeNew;
 $('#ncn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();createCat()}else if(e.key==='Escape')closeNew()});
 $('#cl').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const i=+b.dataset.rc;if(S.items.some(x=>+x.cat===i))return;snapUndo();S.cats.splice(i,1);S.items.forEach(x=>{if(+x.cat>i)x.cat--});renderItems();renderCalc();toast('Categoria apagada',true)});
-const addItem=()=>{const n=$('#an').value.trim(),v=+$('#av').value;if(!n||!(v>=0))return;S.items.push({id:S.nid++,nome:n,valor:v,cat:$('#ac').value==='new'?0:+$('#ac').value,prio:$('#ap').value});$('#an').value='';$('#av').value='';renderItems();renderCalc();$('#an').focus()};
+const addItem=()=>{const n=$('#an').value.trim(),v=+$('#av').value;if(!n||!(v>=0))return;S.items.push({id:S.nid++,nome:n,valor:v,cat:$('#ac').value==='new'?0:+$('#ac').value,prio:$('#ap').value,tipo:$('#at').value});$('#an').value='';$('#av').value='';renderItems();renderCalc();$('#an').focus()};
 $('#addb').onclick=addItem;$('#addf').addEventListener('submit',e=>{e.preventDefault();addItem()});
 $('#addf').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();addItem()}});
 $('#reset').onclick=()=>{snapUndo();S=DEF();fillControls();renderItems();renderCalc();toast('Exemplo restaurado',true)};
@@ -864,6 +883,29 @@ $('#eaddf').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName=
 $('#elog').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(!b)return;snapUndo();S.earn=S.earn.filter(x=>x.id!=b.dataset.ed);renderCalc();toast('Registro apagado',true)});
 $('#conta').addEventListener('input',e=>{const v=e.target.value.trim();if(v===''){S.conta=null}else{S.conta=Math.max(0,+v||0);S.contaDate=today()}renderCalc()});
 $('#useEarn').addEventListener('change',e=>{S.useEarn=e.target.checked;renderCalc()});
+function budget(r){
+ const td=today(),j=S.job,fimS=j.fim,startS=td>j.ini?td:j.ini;
+ const left=Math.max(1,Math.round((pd(fimS)-pd(startS))/864e5)+1);
+ const G=S.items.filter(x=>isGrad(x)&&inScope(x)).map(x=>{const rest=Math.max(0,(+x.valor||0)-(+x.gasto||0));return{x,rest,dia:rest/left}});
+ const base=G.reduce((a,g)=>a+g.dia,0);
+ const todaySpent=(S.spend||[]).filter(e=>e.d===td&&(!e.item||(()=>{const it=S.items.find(i=>i.id==e.item);return it&&isGrad(it)})())).reduce((a,e)=>a+(+e.v||0),0);
+ // o que foi gasto hoje já saiu do "rest"; pra mostrar a cota de hoje somamos de volta
+ const linkedToday=(S.spend||[]).filter(e=>e.d===td&&e.item&&S.items.some(i=>i.id==e.item&&isGrad(i))).reduce((a,e)=>a+(+e.v||0),0);
+ const hoje=base+linkedToday/left;
+ const sob=r?r.last.tot-r.meta:0,extra=sob>0?sob/left:0;
+ return{left,G,hoje,todaySpent,extra,sob,startS}}
+function renderBudget(r){if(!$('#budv'))return;const b=budget(r),td=today(),f1=n=>brl2(n);
+ const disp=Math.max(0,b.hoje-b.todaySpent);
+ $('#budv').textContent=f1(b.hoje);$('#buds').textContent=`por dia nos próximos ${b.left} dias (até ${fd(pd(S.job.fim))})`;
+ $('#budn').textContent=td<S.job.ini?`começa em ${fd(pd(S.job.ini))}`:'';
+ $('#budr').innerHTML=`gastou hoje<b style="color:${b.todaySpent>b.hoje?'var(--bad)':'inherit'}">${f1(b.todaySpent)}</b>${b.todaySpent>b.hoje?`<span style="color:var(--bad)">passou ${f1(b.todaySpent-b.hoje)}</span>`:`ainda pode ${f1(disp)}`}`;
+ $('#budbar').style.width=(b.hoje>0?Math.min(100,b.todaySpent/b.hoje*100):0)+'%';$('#budbar').className=b.todaySpent>b.hoje?'over':b.todaySpent>0?'':'ok';
+ $('#budx').innerHTML=(b.G.length?'É a soma do que falta em cada gasto gradual dividido pelos dias que restam. Se passar hoje, a cota dos próximos dias diminui sozinha; se gastar menos, aumenta.':'Marque como <b>Gradual</b> os gastos que vão saindo aos poucos (lanche, açaí, rolê) na lista. O que é compra de uma vez, deixe como Fixo.')+(b.extra>0?` Pela sobra prevista de ${brl(b.sob)}, dá pra gastar até <b>${f1(b.extra)}</b> a mais por dia sem furar a meta.`:b.sob<0&&r&&r.meta>0?` <span style="color:var(--bad)">Cuidado: no ritmo atual falta ${brl(-b.sob)} pra meta, então segure os gastos.</span>`:'');
+ $('#budg').innerHTML=b.G.map(g=>`<div><span>${esc(g.x.nome)}</span><em>falta ${brl(g.rest)}</em><b>${f1(g.dia)}/dia</b></div>`).join('')||'<p class="note">Nenhum gasto gradual.</p>';
+ const F=S.items.filter(x=>!isGrad(x)&&inScope(x)&&(+x.gasto||0)<(+x.valor||0)).map(x=>({x,rest:(+x.valor||0)-(+x.gasto||0)})).sort((a,c)=>'eqt'.indexOf(a.x.prio)-'eqt'.indexOf(c.x.prio)||a.rest-c.rest);
+ let acc=0;const R=r?r.R:[];
+ $('#budf').innerHTML=F.map(f=>{acc+=f.rest;const day=R.find(o=>iso(o.d)>=td&&o.tot>=acc);return`<div><span>${esc(f.x.nome)}</span><em>${day?(iso(day.d)<=td?'dá pra comprar já':'dá a partir de '+fd(day.d)):'não fecha no período'}</em><b>${brl(f.rest)}</b></div>`}).join('')||'<p class="note">Nenhum gasto fixo pendente.</p>';
+}
 let dType='out',dFil='all';
 function itemOpts(){const cur=$('#ditem').value;$('#ditem').innerHTML='<option value="">Não, fora da lista</option>'+S.items.map(x=>`<option value="${x.id}">${esc(x.nome)}</option>`).join('');if([...$('#ditem').options].some(o=>o.value===cur))$('#ditem').value=cur}
 function paintDType(){for(const b of $('#dtype').children)b.setAttribute('aria-pressed',b.dataset.t===dType);for(const b of $('#dfil').children)b.setAttribute('aria-pressed',b.dataset.f===dFil);
